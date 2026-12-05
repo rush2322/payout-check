@@ -232,6 +232,14 @@
   [hidden]{display:none !important}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
+<!-- GA4 (measurement ID G-GXGTE07PSP) — see week2-gtm.md §1-2 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXGTE07PSP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GXGTE07PSP');
+</script>
 </head>
 <body>
 
@@ -1587,8 +1595,11 @@
     // Formspree: 'https://formspree.io/f/xxxxxxxx'  (POST JSON works)
     // Google Form: leave this empty and read buildGoogleFormURL below.
     WAITLIST_ENDPOINT: 'https://formspree.io/f/mljnerbw',
-    // Optional analytics (Plausible / GA4 / Umami). Empty = nothing is sent.
-    TRACK: null, // function(name, props) — see README section "측정"
+    // Analytics — GA4 measurement ID G-GXGTE07PSP (see week2-gtm.md §1-2).
+    // Only aggregate values (currency, totals, counts) are sent; never files, rows or emails.
+    TRACK: function (name, props) {
+      if (typeof window.gtag === 'function') window.gtag('event', name, props || {});
+    },
     VERSION: E ? E.VERSION : '1.0.0'
   };
   global.PVS_CONFIG = CONFIG;
