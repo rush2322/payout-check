@@ -1596,7 +1596,8 @@
     // Google Form: leave this empty and read buildGoogleFormURL below.
     WAITLIST_ENDPOINT: 'https://formspree.io/f/mljnerbw',
     // Analytics — GA4 measurement ID G-GXGTE07PSP (see week2-gtm.md §1-2).
-    // Only aggregate values (currency, totals, counts) are sent; never files, rows or emails.
+    // Only aggregate values (payout currency, totals, counts) are sent; never files, rows or emails.
+    // The currency param is named payout_currency because GA4 reserves `currency` for e-commerce.
     TRACK: function (name, props) {
       if (typeof window.gtag === 'function') window.gtag('event', name, props || {});
     },
@@ -2101,7 +2102,7 @@
     stepTo(3);
     renderResults();
     track('scan_complete', {
-      currency: result.currency,
+      payout_currency: result.currency,
       total: result.totals.total,
       recoverable: result.totals.recoverable,
       findings: result.totals.count,
@@ -2256,7 +2257,7 @@
     var csv = '\uFEFF' + E.buildReportCSV(r, state.locale);
     var stamp = new Date().toISOString().slice(0, 10);
     downloadText('payout-variance-report-' + stamp + '.csv', csv, 'text/csv;charset=utf-8');
-    track('report_downloaded', { currency: r.currency, total: r.totals.total });
+    track('report_downloaded', { payout_currency: r.currency, total: r.totals.total });
   }
 
   function summaryText() {
